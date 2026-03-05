@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Apna Free AI Voice App</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f4; }
+        textarea { width: 80%; height: 150px; border-radius: 10px; padding: 10px; }
+        select, button { padding: 10px; margin-top: 10px; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>AI Voice Generator (100% Free)</h1>
+    <textarea id="textInput" placeholder="Yahan kuch bhi likhein..."></textarea> <br>
+
+    <select id="voiceSelect">
+        <option value="">Voices Load Ho Rahi Hain...</option>
+    </select> <br>
+
+    <button onclick="speakText()">Voice Generate Karein</button>
+
+    <script>
+        const synth = window.speechSynthesis;
+        const textInput = document.getElementById('textInput');
+        const voiceSelect = document.getElementById('voiceSelect');
+        let voices = [];
+
+        // System se voices load karne ka function
+        function loadVoices() {
+            voices = synth.getVoices();
+            voiceSelect.innerHTML = voices
+                .map((voice, i) => `<option value="${i}">${voice.name} (${voice.lang})</option>`)
+                .join('');
+        }
+
+        // Browsers thoda time lete hain voices load karne mein
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function speakText() {
+            if (textInput.value !== '') {
+                const utterThis = new SpeechSynthesisUtterance(textInput.value);
+                const selectedVoice = voices[voiceSelect.value];
+                if (selectedVoice) {
+                    utterThis.voice = selectedVoice;
+                }
+                synth.speak(utterThis);
+            }
+        }
+    </script>
+</body>
+</html>
